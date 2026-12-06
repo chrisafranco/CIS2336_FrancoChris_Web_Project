@@ -25,7 +25,7 @@ project-folder/
 ├── package.json
 └── README.md
 ```
-## How to Use the Project
+### How to Use the Project
 On the homepage, you have several options to chose from on the top right, those being: FAQ, Room Booking, and References. When you 
 
 The backend enforces weekday hours of 7:30 a.m.-9:00 p.m., Saturday hours of
