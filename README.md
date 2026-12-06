@@ -28,7 +28,11 @@ project-folder/
 ## How to Use the Project
 
 #### Homepage
-On the homepage, you have several options to chose from on the top right, those being: FAQ, Room Booking, and References. When you 
+On the homepage, you have several options to chose from on the top right, those being: FAQ, Room Booking, and References.
+
+#### FAQ
+Clicking on FAQ takes you to a web page where you can find answers to questions about the University of Houston Sugar Land campus.
+On the left-hand side
 
 The backend enforces weekday hours of 7:30 a.m.-9:00 p.m., Saturday hours of
 7:30 a.m.-4:00 p.m., and Sunday closure. Accepted time slots are held in memory
