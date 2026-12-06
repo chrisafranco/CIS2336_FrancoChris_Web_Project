@@ -1,12 +1,7 @@
 # Web Project Assignment
-This is a UH Sugar Land Student Center Web App
+This is a UH Sugar Land Student Center Web App designed to provide students with an accessible and convenient platform to access important campus information, explore available services, and submit requests online.
+
 ## Project structure
-
-
-
-
-
-
 ```text
 project-folder/
 ├── frontend/
@@ -33,4 +28,3 @@ node backend/app.js
 
 ```
 Open http://localhost:8080  in a browser and test the interactive web app.
-
