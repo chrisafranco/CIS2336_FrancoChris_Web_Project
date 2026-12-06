@@ -32,7 +32,8 @@ On the homepage, you have several options to chose from on the top right, those 
 
 #### FAQ
 Clicking on FAQ takes you to a web page where you can find answers to questions about the University of Houston Sugar Land campus.
-On the left-hand side
+
+On the left-hand side, there is links tied to which question you want to get to.
 
 The backend enforces weekday hours of 7:30 a.m.-9:00 p.m., Saturday hours of
 7:30 a.m.-4:00 p.m., and Sunday closure. Accepted time slots are held in memory
