@@ -9,7 +9,7 @@ npm install express path
 node backend/app.js
 
 ```
-Open http://localhost:8080  in a browser and test the interactive web app.
+Open http://localhost:8080  in a browser and test the interactive web app. This is the homepage.
 
 ## Project Structure
 ```text
@@ -26,6 +26,8 @@ project-folder/
 └── README.md
 ```
 ## How to Use the Project
+On the homepage, you have several options to chose from on the top right, those being: FAQ, Room Booking, and References. When you 
+
 The backend enforces weekday hours of 7:30 a.m.-9:00 p.m., Saturday hours of
 7:30 a.m.-4:00 p.m., and Sunday closure. Accepted time slots are held in memory
 only while the server is running; availability checks do not include external
