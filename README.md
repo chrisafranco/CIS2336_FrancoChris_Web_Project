@@ -38,10 +38,7 @@ On the left-hand side, there is links tied to which question on the page you wan
 #### Room Booking
 Selecting "Room Booking" takes you to a page containing a form. All of the fields are required except for "Additional details".
 
-The backend enforces weekday hours of 7:30 a.m.-9:00 p.m., Saturday hours of 7:30 a.m.-4:00 p.m., and Sunday closure. Accepted time slots are held in memory
-only while the server is running; availability checks do not include external
-or pre-existing reservations. Email delivery and persistent storage are not
-configured.
+The backend enforces weekday hours of 7:30 a.m.-9:00 p.m., Saturday hours of 7:30 a.m.-4:00 p.m., and Sunday closure. Accepted time slots are held in memory only while the server is running; availability checks do not include external or pre-existing reservations. Email delivery and persistent storage are not configured.
 
 - `GET /api/availability?room=1&eventDate=2026-12-07&startTime=09:00&endTime=10:00`
   checks the schedule and detects conflicts.
