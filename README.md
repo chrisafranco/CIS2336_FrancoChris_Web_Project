@@ -40,9 +40,13 @@ Selecting "Room Booking" takes you to a page containing a form. All of the field
 
 "Room or space requested" opens a dropdown menu with all of the rooms available.
 
-"Requested date" opens a calendar menu with all the future dates.
+"Requested date" opens a calendar menu with all the future dates and does not let the user select past dates.
+
 The backend enforces weekday hours of 7:30 a.m.-9:00 p.m., Saturday hours of 7:30 a.m.-4:00 p.m., and Sunday closure. Accepted time slots are held in memory only while the server is running; availability checks do not include external or pre-existing reservations. Email delivery and persistent storage are not configured.
 
 - `GET /api/availability?room=1&eventDate=2026-12-07&startTime=09:00&endTime=10:00`
   checks the schedule and detects conflicts.
 - `POST /api/bookings` validates the request and accepts or declines it.
+
+#### References
+Shows a chronological record of the prompts used to design and update this website. Prompts are grouped by project area; repeated prompts are retained. Image attachments are marked where they were included.
