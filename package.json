@@ -1,0 +1,11 @@
+{
+  "name": "uh-sugar-land-student-center",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node backend/app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Room Booking | UH Sugar Land Student Center</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      :root {
+        --element-spacing: 24px;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #ffffff;
+        color: #242424;
+        font-family: Georgia, "Times New Roman", serif;
+        line-height: 1.8;
+      }
+
+      .top-bar {
+        width: calc(100% - 32px);
+        min-height: 80px;
+        margin: var(--element-spacing) auto 0;
+        padding: 0 36px 0 24px;
+        border-radius: 18px;
+        background: #c8102e;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #ffffff;
+      }
+
+      .brand {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .uh-logo {
+        display: block;
+        width: 52px;
+        height: 52px;
+        flex: 0 0 52px;
+        object-fit: contain;
+      }
+
+      .brand-name {
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 700;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: var(--element-spacing);
+      }
+
+      nav a {
+        color: #ffffff;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      nav a:hover,
+      nav a:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      main {
+        width: min(calc(100% - 64px), 1050px);
+        margin: 48px auto;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        color: #ffd400;
+        font-size: clamp(40px, 5vw, 64px);
+        line-height: 1.2;
+      }
+
+      .intro {
+        margin: 0 0 var(--element-spacing);
+        font-size: clamp(18px, 2vw, 24px);
+      }
+
+      .booking-note {
+        margin: 0 0 var(--element-spacing);
+        padding: 14px 18px;
+        border-left: 5px solid #c8102e;
+        background: #fff7cc;
+        font-size: 17px;
+      }
+
+      .booking-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--element-spacing);
+        padding: 32px;
+        border: 2px solid #c8102e;
+        border-radius: 18px;
+      }
+
+      .form-field {
+        display: grid;
+        align-content: start;
+        gap: 8px;
+      }
+
+      .form-field--full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #767676;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #242424;
+        font: inherit;
+        line-height: 1.5;
+      }
+
+      textarea {
+        min-height: 130px;
+        resize: vertical;
+      }
+
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #ffd400;
+        outline-offset: 2px;
+      }
+
+      input:disabled {
+        background: #f1f1f1;
+        cursor: not-allowed;
+      }
+
+      .form-actions {
+        grid-column: 1 / -1;
+      }
+
+      button {
+        padding: 12px 24px;
+        border: 0;
+        border-radius: 8px;
+        background: #c8102e;
+        color: #ffffff;
+        cursor: pointer;
+        font: inherit;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      button:hover {
+        background: #a50d26;
+      }
+
+      .booking-status {
+        grid-column: 1 / -1;
+        margin: 0;
+        padding: 14px 18px;
+        border: 1px solid #c8102e;
+        border-radius: 8px;
+        background: #fff7cc;
+      }
+
+      .confirmation-dialog {
+        width: min(calc(100% - 32px), 560px);
+        padding: 32px;
+        border: 2px solid #c8102e;
+        border-radius: 18px;
+        color: #242424;
+        text-align: center;
+      }
+
+      .confirmation-dialog::backdrop {
+        background: rgb(0 0 0 / 50%);
+      }
+
+      .confirmation-dialog h2 {
+        margin: 0 0 12px;
+        color: #c8102e;
+        line-height: 1.3;
+      }
+
+      .confirmation-dialog p {
+        margin: 0;
+      }
+
+      .confirmation-dialog button {
+        margin-top: 24px;
+      }
+
+      @media (max-width: 760px) {
+        .top-bar {
+          width: calc(100% - 24px);
+          min-height: 110px;
+          flex-direction: column;
+          align-items: stretch;
+          justify-content: center;
+          gap: var(--element-spacing);
+          padding: 12px 30px 12px 18px;
+        }
+
+        .brand-name {
+          font-size: 17px;
+        }
+
+        nav {
+          min-width: 0;
+          justify-content: flex-start;
+          flex-wrap: wrap;
+          gap: 8px 16px;
+        }
+
+        nav a {
+          font-size: 15px;
+          letter-spacing: 0.02em;
+        }
+
+        main {
+          width: calc(100% - 40px);
+          margin: 32px auto;
+        }
+
+        .booking-form {
+          padding: 24px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .uh-logo {
+          width: 40px;
+          height: 40px;
+          flex-basis: 40px;
+        }
+
+        .brand-name {
+          font-size: 15px;
+          white-space: normal;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .booking-form {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+
+        .form-field--full,
+        .booking-status,
+        .form-actions {
+          grid-column: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="brand">
+        <img class="uh-logo" src="uh-logo-white-fill-red-outline.png" alt="" />
+        <span class="brand-name">University of Houston - Sugar Land</span>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <a href="FAQ.html">FAQ</a>
+        <a href="reference.html">References</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Room Booking</h1>
+      <p class="intro">
+        Use this form to prepare a room booking request for the University of
+        Houston Sugar Land Student Center.
+      </p>
+      <p class="booking-note">
+        Choose a room numbered 1-5. The server checks the schedule and conflicts
+        against requests submitted while it is running. It does not send email,
+        and accepted room times are cleared when the server restarts.
+      </p>
+
+      <form
+        class="booking-form"
+        id="booking-form"
+        action="/api/bookings"
+        method="post"
+      >
+        <div class="form-field">
+          <label for="full-name">Full name</label>
+          <input id="full-name" name="fullName" type="text" autocomplete="name" required />
+        </div>
+        <div class="form-field">
+          <label for="email">UH email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="form-field">
+          <label for="room">Room or space requested</label>
+          <select id="room" name="room" required>
+            <option value="" selected disabled>Choose a room</option>
+            <option value="1">Room 1</option>
+            <option value="2">Room 2</option>
+            <option value="3">Room 3</option>
+            <option value="4">Room 4</option>
+            <option value="5">Room 5</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="event-name">Event name</label>
+          <input id="event-name" name="eventName" type="text" required />
+        </div>
+        <div class="form-field">
+          <label for="event-date">Requested date</label>
+          <input id="event-date" name="eventDate" type="date" required />
+        </div>
+        <div class="form-field">
+          <label for="attendees">Expected attendance</label>
+          <input
+            id="attendees"
+            name="attendees"
+            type="number"
+            min="1"
+            max="4"
+            step="1"
+            required
+          />
+        </div>
+        <div class="form-field">
+          <label for="start-time">Start time</label>
+          <input
+            id="start-time"
+            name="startTime"
+            type="time"
+            required
+          />
+        </div>
+        <div class="form-field">
+          <label for="end-time">End time</label>
+          <input
+            id="end-time"
+            name="endTime"
+            type="time"
+            required
+          />
+        </div>
+        <p class="booking-status" id="booking-status" role="status" hidden></p>
+        <div class="form-field form-field--full">
+          <label for="details">Additional details</label>
+          <textarea
+            id="details"
+            name="details"
+            placeholder="Include setup needs or other information for your request."
+          ></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit">Review request</button>
+        </div>
+      </form>
+      <dialog
+        class="confirmation-dialog"
+        id="confirmation-dialog"
+        aria-labelledby="confirmation-title"
+        aria-describedby="confirmation-message"
+      >
+        <h2 id="confirmation-title">Request received</h2>
+        <p id="confirmation-message"></p>
+        <button id="close-confirmation" type="button">Close</button>
+      </dialog>
+    </main>
+
+    <script>
+      const bookingForm = document.querySelector("#booking-form");
+      const bookingStatus = document.querySelector("#booking-status");
+      const confirmationDialog = document.querySelector("#confirmation-dialog");
+      const confirmationMessage = document.querySelector("#confirmation-message");
+      const roomField = document.querySelector("#room");
+      const requestedDate = document.querySelector("#event-date");
+      const startTime = document.querySelector("#start-time");
+      const endTime = document.querySelector("#end-time");
+      const availabilityFields = [roomField, requestedDate, startTime, endTime];
+      const submitButton = bookingForm.querySelector('button[type="submit"]');
+      let availabilityRequest = 0;
+
+      const today = new Date();
+      requestedDate.min = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0"),
+      ].join("-");
+
+      function showBookingStatus(message) {
+        bookingStatus.textContent = message;
+        bookingStatus.hidden = false;
+      }
+
+      async function checkAvailability() {
+        const requestId = ++availabilityRequest;
+        bookingStatus.hidden = true;
+
+        if (availabilityFields.some((field) => !field.value)) {
+          return;
+        }
+
+        const query = new URLSearchParams({
+          room: roomField.value,
+          eventDate: requestedDate.value,
+          startTime: startTime.value,
+          endTime: endTime.value,
+        });
+
+        try {
+          const response = await fetch(`/api/availability?${query}`);
+          const result = await response.json();
+
+          if (requestId !== availabilityRequest || result.available) {
+            return;
+          }
+
+          showBookingStatus(result.message);
+        } catch (error) {
+          console.error("Could not check room availability:", error);
+          if (requestId === availabilityRequest) {
+            showBookingStatus(
+              "Room availability could not be checked. Make sure the booking server is running and try again."
+            );
+          }
+        }
+      }
+
+      availabilityFields.forEach((field) => {
+        field.addEventListener("change", checkAvailability);
+      });
+
+      bookingForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!bookingForm.reportValidity()) {
+          return;
+        }
+
+        submitButton.disabled = true;
+        bookingStatus.hidden = true;
+        availabilityRequest += 1;
+
+        try {
+          const response = await fetch("/api/bookings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(
+              Object.fromEntries(new FormData(bookingForm).entries())
+            ),
+          });
+          const result = await response.json();
+
+          if (!response.ok) {
+            showBookingStatus(result.message || "The booking request was declined.");
+            return;
+          }
+
+          confirmationMessage.textContent = result.message;
+          bookingForm.reset();
+          bookingStatus.hidden = true;
+          availabilityRequest += 1;
+          confirmationDialog.showModal();
+        } catch (error) {
+          console.error("Could not submit the room booking request:", error);
+          showBookingStatus(
+            "The booking request could not be sent. Make sure the booking server is running and try again."
+          );
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      document
+        .querySelector("#close-confirmation")
+        .addEventListener("click", () => confirmationDialog.close());
+    </script>
+  </body>
+</html>

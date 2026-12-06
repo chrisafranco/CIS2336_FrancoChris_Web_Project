@@ -1,7 +1,17 @@
-# UH Sugar Land Student Center Web App
+# Web Project Assignment
+This is a UH Sugar Land Student Center Web App designed to provide students with an accessible and convenient platform to access important campus information, explore available services, and submit requests online.
 
-## Project structure
+## How to Install and Run the Project
+In VS code, open a terminal in the project root (the folder containing both `frontend` and `backend`) and run:
+```bash
+npm init -y
+npm install express path
+node backend/app.js
 
+```
+Open http://localhost:8080  in a browser and test the interactive web app. This is the homepage.
+
+## Project Structure
 ```text
 project-folder/
 ├── frontend/
@@ -15,17 +25,28 @@ project-folder/
 ├── package.json
 └── README.md
 ```
+## How to Use the Project
 
-## Below is an example of instruction on how to test/run the app (first-time setup). 
-## You need to update it to reflect how to test/use your app.
+#### Homepage
+On the homepage, you have several options to chose from on the top right, those being: "FAQ," "Room Booking," and "References".
 
-In VS code, open a terminal in the project root (the folder containing both `frontend` and `backend`) and run:
+#### FAQ
+Clicking on "FAQ" takes you to a web page where you can find answers to questions about the University of Houston Sugar Land campus.
 
-```bash
-npm init -y
-npm install express path
-node backend/app.js
+On the left-hand side, there is links tied to which question on the page you want to skip to.
 
-```
-Open http://localhost:8080  in a browser and test the interactive web app.
+#### Room Booking
+Selecting "Room Booking" takes you to a page containing a form. All of the fields are required except for "Additional details".
 
+"Room or space requested" opens a dropdown menu with all of the rooms available.
+
+"Requested date" opens a calendar menu with all the future dates and does not let the user select past dates.
+
+The backend enforces weekday hours of 7:30 a.m.-9:00 p.m., Saturday hours of 7:30 a.m.-4:00 p.m., and Sunday closure. Accepted time slots are held in memory only while the server is running; availability checks do not include external or pre-existing reservations. Email delivery and persistent storage are not configured.
+
+- `GET /api/availability?room=1&eventDate=2026-12-07&startTime=09:00&endTime=10:00`
+  checks the schedule and detects conflicts.
+- `POST /api/bookings` validates the request and accepts or declines it.
+
+#### References
+Shows a chronological record of the prompts used to design and update this website. Prompts are grouped by project area; repeated prompts are retained. Image attachments are marked where they were included.

@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ | UH Sugar Land Student Center</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      :root {
+        --element-spacing: 24px;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #ffffff;
+        color: #242424;
+        font-family: Georgia, "Times New Roman", serif;
+        line-height: 1.8;
+      }
+
+      .top-bar {
+        width: calc(100% - 32px);
+        min-height: 80px;
+        margin: var(--element-spacing) auto 0;
+        padding: 0 36px 0 24px;
+        border-radius: 18px;
+        background: #c8102e;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #ffffff;
+      }
+
+      .brand {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .uh-logo {
+        display: block;
+        width: 52px;
+        height: 52px;
+        flex: 0 0 52px;
+        object-fit: contain;
+      }
+
+      .brand-name {
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 700;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: var(--element-spacing);
+      }
+
+      nav a {
+        display: inline-flex;
+        align-items: center;
+        color: #ffffff;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      nav a:hover,
+      nav a:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      main {
+        width: min(calc(100% - 64px), 1450px);
+        min-height: calc(100vh - 152px);
+        margin: var(--element-spacing) auto;
+        display: grid;
+        grid-template-columns: minmax(160px, 24%) minmax(0, 1fr);
+        gap: var(--element-spacing);
+        align-items: stretch;
+        align-content: start;
+      }
+
+      .faq-sidebar {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .faq-sidebar h2 {
+        margin: 0 0 var(--element-spacing);
+        padding-bottom: 10px;
+        border-bottom: 2px solid #c8102e;
+        color: #c8102e;
+        font-size: clamp(20px, 1.8vw, 28px);
+      }
+
+      .faq-sidebar ul {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: space-between;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .faq-sidebar li {
+        color: #c8102e;
+        font-size: clamp(22px, 2.4vw, 30px);
+      }
+
+      .faq-sidebar a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .faq-sidebar a:hover,
+      .faq-sidebar a:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .campus-faq {
+        grid-column: 2;
+        margin: 220px 0 0;
+      }
+
+      .campus-question {
+        margin: 0 0 var(--element-spacing);
+        color: #c8102e;
+        font-size: clamp(26px, 3vw, 36px);
+        font-weight: 700;
+        line-height: 1.8;
+      }
+
+      .campus-question-label {
+        display: block;
+        color: #ffd400;
+        font-size: clamp(48px, 6vw, 80px);
+        line-height: 1.8;
+      }
+
+      .campus-next-question {
+        margin: var(--element-spacing) 0 0;
+      }
+
+      .campus-answer {
+        margin: 0;
+        color: #303030;
+        font-size: clamp(22px, 2.4vw, 30px);
+        line-height: 1.8;
+      }
+
+      .campus-answer-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-top: var(--element-spacing);
+      }
+
+      .faq-content h1 {
+        margin: 0 0 var(--element-spacing);
+        color: #ffd400;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(40px, 5vw, 68px);
+        line-height: 1.8;
+      }
+
+      .faq-content p {
+        margin: 0;
+        color: #303030;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(20px, 2.1vw, 30px);
+        line-height: 1.8;
+      }
+
+      .campus-photo {
+        width: 100%;
+        margin: 0;
+        grid-column: 2;
+      }
+
+      .campus-photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      @media (max-width: 760px) {
+        main {
+          width: calc(100% - 40px);
+          min-height: auto;
+          margin: var(--element-spacing) auto;
+          grid-template-columns: minmax(130px, 22%) minmax(0, 1fr);
+          gap: var(--element-spacing);
+        }
+
+        .faq-content h1 {
+          font-size: clamp(34px, 5vw, 44px);
+        }
+
+        .faq-content p {
+          font-size: clamp(18px, 2.6vw, 22px);
+        }
+
+      }
+
+      @media (max-width: 480px) {
+        main {
+          grid-template-columns: 1fr;
+          gap: var(--element-spacing);
+        }
+
+        .faq-sidebar ul {
+          display: flex;
+          flex: initial;
+          flex-direction: row;
+          flex-wrap: wrap;
+          justify-content: flex-start;
+          column-gap: var(--element-spacing);
+          row-gap: var(--element-spacing);
+        }
+
+        .campus-photo {
+          grid-column: 1;
+        }
+
+        .campus-faq {
+          grid-column: 1;
+        }
+
+        .faq-content h1 {
+          font-size: 38px;
+        }
+
+        .faq-content p {
+          font-size: 20px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .top-bar {
+          width: calc(100% - 24px);
+          height: auto;
+          min-height: 110px;
+          flex-direction: column;
+          align-items: stretch;
+          justify-content: center;
+          gap: var(--element-spacing);
+          padding: 12px 30px 12px 18px;
+        }
+
+        .brand-name {
+          font-size: 17px;
+        }
+
+        nav {
+          justify-content: space-between;
+          gap: var(--element-spacing);
+        }
+
+        nav a {
+          font-size: 15px;
+          letter-spacing: 0.02em;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .uh-logo {
+          width: 40px;
+          height: 40px;
+          flex-basis: 40px;
+        }
+
+        .brand-name {
+          font-size: 15px;
+          white-space: normal;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="brand">
+        <img class="uh-logo" src="uh-logo-white-fill-red-outline.png" alt="" />
+        <span class="brand-name">University of Houston - Sugar Land</span>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <a href="roombooking.html">Room Booking</a>
+        <a href="reference.html">References</a>
+      </nav>
+    </header>
+
+    <main>
+      <aside class="faq-sidebar" aria-label="FAQ topics">
+        <h2>FAQ</h2>
+        <ul>
+          <li><a href="#question-1">Question 1</a></li>
+          <li><a href="#question-2">Question 2</a></li>
+          <li><a href="#question-3">Question 3</a></li>
+          <li><a href="#question-4">Question 4</a></li>
+          <li><a href="#question-5">Question 5</a></li>
+        </ul>
+      </aside>
+      <article class="faq-content">
+        <h1>FAQ</h1>
+        <p>
+          Find answers about the University of Houston Sugar Land Student
+          Center, including student resources, campus activities, and reserving
+          a space for your next meeting or event. Browse the topics to learn
+          more about the center and what you can do on campus.
+        </p>
+      </article>
+      <figure class="campus-photo">
+        <img
+          src="campus-study.png"
+          alt="Students studying together outdoors on campus"
+        />
+      </figure>
+      <div class="campus-faq">
+        <p class="campus-question" id="question-1">
+          <span class="campus-question-label">Question 1</span>
+          How does the Sugar Land campus differ from the main University of
+          Houston campus in terms of student life and available facilities?
+        </p>
+        <p class="campus-answer">
+          Answer: The Sugar Land campus provides a smaller, more localized
+          college experience compared to the main UH campus. It offers
+          classrooms, computer laboratories, research facilities, a library,
+          study areas, a student lounge, and an esports room. Unlike the main
+          campus, which has a larger selection of recreational facilities,
+          dining options, and student activities, Sugar Land focuses more on
+          academic instruction and providing convenient access to higher
+          education for students living or working nearby.
+        </p>
+        <img
+          class="campus-answer-image"
+          src="sugarland-building.png"
+          alt="University of Houston Sugar Land campus building"
+        />
+        <h2 class="campus-question-label campus-next-question" id="question-2">
+          Question 2
+        </h2>
+        <p class="campus-question">
+          What resources and services are available to help students succeed
+          academically at the Sugar Land campus?
+        </p>
+        <p class="campus-answer">
+          Answer: Students have access to several resources, including academic
+          advising, enrollment assistance, library research support, computer
+          laboratories, and study spaces. The campus also provides access to
+          University Career Services, Counseling and Psychological Services,
+          and the Student Accessibility Center. These services help students
+          address academic challenges, prepare for employment, and receive
+          additional support throughout their education.
+        </p>
+        <img
+          class="campus-answer-image"
+          src="sugarland-esports.png"
+          alt="Esports room with gaming computers and chairs at the Sugar Land campus"
+        />
+        <h2 class="campus-question-label campus-next-question" id="question-3">
+          Question 3
+        </h2>
+        <p class="campus-question">
+          What extracurricular activities, student organizations, and social
+          opportunities are available to students attending the Sugar Land
+          campus?
+        </p>
+        <p class="campus-answer">
+          Answer: Students can participate in several student organizations,
+          including the Supply-chain Industrial Distribution Organization
+          (SIDO), Graphic Communication Education Association, and UH Nursing
+          Alumni Association. They can also access university-wide student
+          organizations, recreational programs, esports activities, and
+          student events. Additionally, the campus provides common areas, study
+          spaces, and a student lounge where students can interact, collaborate,
+          and build relationships with their peers.
+        </p>
+        <img
+          class="campus-answer-image"
+          src="sugarland-student-project.png"
+          alt="Sugar Land students presenting a project beside a drone"
+        />
+        <h2 class="campus-question-label campus-next-question" id="question-4">
+          Question 4
+        </h2>
+        <p class="campus-question">
+          What transportation and parking options are available for students
+          attending the Sugar Land campus?
+        </p>
+        <p class="campus-answer">
+          Answer: Students can drive to campus and purchase a University of
+          Houston parking permit or use pay-by-phone visitor parking. Students
+          who attend in-person classes at both the main UH campus and Sugar
+          Land campus may also qualify for a free shuttle permit. Additionally,
+          Fort Bend County Transit offers transportation between Sugar Land
+          and the main UH campus.
+        </p>
+        <img
+          class="campus-answer-image"
+          src="sugarland-shuttle.png"
+          alt="University of Houston Sugar Land shuttle bus with a student boarding"
+        />
+        <h2 class="campus-question-label campus-next-question" id="question-5">
+          Question 5
+        </h2>
+        <p class="campus-question">
+          Does the Sugar Land campus offer online, hybrid, or evening classes
+          to accommodate students with busy schedules?
+        </p>
+        <p class="campus-answer">
+          Answer: The University of Houston offers different course formats,
+          including online, hybrid, and in-person classes. Some courses at the
+          Sugar Land campus are scheduled during evening hours, allowing
+          students to balance their education with work and other
+          responsibilities. However, course formats and schedules depend on
+          the academic program and semester. Students should consult their
+          academic advisors and the course schedule for specific availability.
+        </p>
+        <img
+          class="campus-answer-image"
+          src="sugarland-classroom.png"
+          alt="Students attending a lecture in a classroom"
+        />
+      </div>
+    </main>
+  </body>
+</html>
