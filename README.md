@@ -1,7 +1,7 @@
 # Web Project Assignment
 This is a UH Sugar Land Student Center Web App designed to provide students with an accessible and convenient platform to access important campus information, explore available services, and submit requests online.
 
-## Project structure
+## Project Structure
 ```text
 project-folder/
 ├── frontend/
@@ -16,11 +16,8 @@ project-folder/
 └── README.md
 ```
 
-## Below is an example of instruction on how to test/run the app (first-time setup). 
-## You need to update it to reflect how to test/use your app.
-
+## How to Install and Run the Project
 In VS code, open a terminal in the project root (the folder containing both `frontend` and `backend`) and run:
-
 ```bash
 npm init -y
 npm install express path
