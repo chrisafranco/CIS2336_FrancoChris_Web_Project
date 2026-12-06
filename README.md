@@ -28,7 +28,7 @@ project-folder/
 ## How to Use the Project
 
 #### Homepage
-On the homepage, you have several options to chose from on the top right, those being: "FAQ," "Room Booking," and "References".
+The homepage features several navigation options in the top-right corner, each directing users to a different page within the website, those being: "FAQ," "Room Booking," and "References".
 
 #### FAQ
 Clicking on "FAQ" takes you to a web page where you can find answers to questions about the University of Houston Sugar Land campus.
