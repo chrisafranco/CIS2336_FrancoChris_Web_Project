@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
   "name": "uh-sugar-land-student-center",
   "version": "1.0.0",
@@ -9,3 +10,16 @@
     "express": "^4.21.2"
   }
 }
+=======
+{
+  "name": "uh-sugar-land-student-center",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node backend/app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
+>>>>>>> 025f481f3de77ab2744b098a6476718880d088d2
