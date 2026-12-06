@@ -1,6 +1,11 @@
-# UH Sugar Land Student Center Web App
-
+# Web Project Assignment
+This is a UH Sugar Land Student Center Web App
 ## Project structure
+
+
+
+
+
 
 ```text
 project-folder/
