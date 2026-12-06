@@ -9,7 +9,7 @@ npm install express path
 node backend/app.js
 
 ```
-Open http://localhost:8080  in a browser and test the interactive web app. This is the homepage.
+Open http://localhost:8080  in a browser to go to the homepage.
 
 ## Project Structure
 ```text
